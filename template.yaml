@@ -1,0 +1,43 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: rancher-node-template
+  title: Rancher Node App
+  description: Node.js app with Docker and Kubernetes (Rancher-ready)
+
+spec:
+  owner: user
+
+  parameters:
+    - title: App Details
+      required:
+        - name
+        - image
+      properties:
+        name:
+          title: App Name
+          type: string
+        image:
+          title: Docker Image (e.g. yourdockerhub/my-app)
+          type: string
+
+  steps:
+    - id: fetch
+      name: Fetch Skeleton
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          image: ${{ parameters.image }}
+
+    - id: log
+      name: Done
+      action: debug:log
+      input:
+        message: "App ${{ parameters.name }} created"
+
+  output:
+    links:
+      - title: Logs
+        url: ${{ steps.log.output }}
